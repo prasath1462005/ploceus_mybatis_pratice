@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hazelcast xmlns="http://www.hazelcast.com/schema/config"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="
+           http://www.hazelcast.com/schema/config
+           http://www.hazelcast.com/schema/config/hazelcast-config-5.5.xsd">
+
+    <instance-name>leave-server</instance-name>
+
+    <cluster-name>leave-cluster</cluster-name>
+
+    <network>
+
+        <port auto-increment="false">5701</port>
+
+        <join>
+
+            <tcp-ip enabled="true">
+                <member>127.0.0.1</member>
+            </tcp-ip>
+
+            <auto-detection enabled="false"/>
+
+        </join>
+
+    </network>
+
+
+</hazelcast>

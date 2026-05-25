@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hazelcastserver.dao.ServerDao">
+
+	<resultMap id="employeeWithLeavebalances"
+		type="PendingLeaveRequest">
+		<id property="id" column="leaveRequestId"></id>
+		<result property="name" column="name"></result>
+		<result property="leaveBalance" column="leaveBalance"></result>
+		<association property="leaveResponse"
+			javaType="LeaveResponseDto">
+			<id property="id" column="id"></id>
+			<result property="leaveRequestStatus"
+				column="leaveRequestStatus"></result>
+			<result property="appliedFrom" column="appliedFrom"></result>
+			<result property="appliedTo" column="appliedTo"></result>
+			<result property="reason" column="reason"></result>
+			<result property="approveBy" column="approvedBy"></result>
+			<result property="appliedBy" column="appliedBy"></result>
+		</association>
+	</resultMap>
+
+	<select id="employeeWithLeavebalance"
+		resultMap="employeeWithLeavebalances">
+		select s.id as id ,s.name as name, lr.id as
+		leaveRequestId,lr.leave_request_status as
+		leaveRequestStatus,lr.applied_from as appliedFrom,lr.applied_to as
+		appliedTo,lr.reason as reason,lr.applied_by as appliedBy,lr.approve_by
+		as approvedBy,lb.remaing_leave as leaveBalance from employee s
+		join
+		leave_balance lb on s.id = lb.employee_id
+		join leave_request lr on s.id
+		= lr.applied_by
+		<where>
+			lr.leave_request_status = 'PENDING'
+		</where>
+	</select>
+
+	<select id="getLeaveBalance" parameterType="int"
+		resultType="leaveBalance">
+		select id ,total_leave as totalLeave,remaing_leave as
+		remaingLeave,employee_id as employeeId from leave_balance
+		<where>
+			employee_id = #{id}
+		</where>
+	</select>
+	
+	<select id = "leaveBalanceId" resultType = "int">
+		select id from leave_balance;
+	</select>
+
+</mapper>
